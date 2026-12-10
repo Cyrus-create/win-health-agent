@@ -35,12 +35,10 @@ uintmax_t cleanTempDirectory(const fs::path& dirPath) {
 
 uintmax_t runSafeCleanup() {
     uintmax_t totalFreed = 0;
-    char* tempEnv = nullptr;
-    size_t len = 0;
+    const char* tempEnv = std::getenv("TEMP");
 
-    if (_dupenv_s(&tempEnv, &len, "TEMP") == 0 && tempEnv != nullptr) {
+    if (tempEnv != nullptr) {
         totalFreed += cleanTempDirectory(tempEnv);
-        free(tempEnv);
     }
 
     totalFreed += cleanTempDirectory("C:\\Windows\\Temp");

@@ -1,0 +1,11 @@
+# Compiled C++ binaries & object files
+*.exe
+*.obj
+*.o
+*.out
+
+# Generated local health logs
+logs/
+
+# VS Code workspace settings
+.vscode/

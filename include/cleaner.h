@@ -1,9 +1,3 @@
----
-
-### 2. Header Files (`include\`)
-
-#### `include\cleaner.h`
-```cpp
 #ifndef CLEANER_H
 #define CLEANER_H
 
